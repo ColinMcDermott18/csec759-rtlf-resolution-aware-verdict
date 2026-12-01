@@ -1,0 +1,3 @@
+The primary reproduction of experiment2b used RTLF at an alpha value of a=0.009, matching the paper's configuration for the MatrixSSL Bleichenbacher case study. This produced 6 Diffs and 4 No Diffs across the 10 vector pairs. I predict that increasing the alpha threshold from 0.009 to 0.09 (a 10x more permissive tolerance not mentioned in this paper for this experiment) will result in:
+1) The 6 current Diff pairs will remain as diff pairs since a looser threshold should not cause the test to lose a signal that it already detected at a stricter check, and
+2) The 4 current No Diff vector pairs might have a range of 0-4 switch to a Diff since a more permissive test might pick up weaker signals that the stricter threshold missed.

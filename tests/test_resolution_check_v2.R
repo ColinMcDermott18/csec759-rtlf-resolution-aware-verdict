@@ -1,0 +1,6 @@
+source("tools/analyzer/r-files/resolution_check.R")
+stopifnot(identical(label_deciles_v2(c(0, 0, 1), c(1, 5, 1), 2, 1), c("Inconclusive", "No Diff", "Diff")))
+stopifnot(identical(label_deciles_v2(c(0, 0), c(0, 0), NA_real_, 1), c("No Diff", "No Diff")))
+stopifnot(identical(label_deciles_v2(0, 4, 2, 1), "No Diff"))
+stopifnot(identical(label_deciles_v2(0, 4, 2, 2), "Inconclusive"))
+cat("all v2 tests passed\n")

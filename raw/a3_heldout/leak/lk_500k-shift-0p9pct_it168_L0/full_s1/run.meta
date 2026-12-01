@@ -1,0 +1,12 @@
+case: lk_500k-shift-0p9pct_it168_L0
+config: full
+tool: 1e
+run_index_or_seed: 1
+note: baseline ignores the seed (original RTLF never sets one)
+start_utc: 2026-11-03T16:35:31Z
+end_utc: 2026-11-03T16:43:10Z
+elapsed_s: 458.6
+result_code: 11
+image_id: sha256:2b81f6f93bc98de880438bdf8494fd4c7300b049ca1f7e105e29bf40d77b635f
+input: datasets/A3_cases/lk_500k-shift-0p9pct_it168_L0/data.csv
+budget: B=10000 bootstrap, alpha 0.9% (RTLF_alpha_0_9)

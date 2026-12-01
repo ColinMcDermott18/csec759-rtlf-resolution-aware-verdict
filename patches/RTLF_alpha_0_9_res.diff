@@ -1,0 +1,142 @@
+diff --git a/tools/analyzer/r-files/RTLF_alpha_0_9.R b/tools/analyzer/r-files/RTLF_alpha_0_9_res.R
+old mode 100755
+new mode 100644
+index 84b743b..7de30a6
+--- a/tools/analyzer/r-files/RTLF_alpha_0_9.R
++++ b/tools/analyzer/r-files/RTLF_alpha_0_9_res.R
+@@ -1,59 +1,76 @@
+-#library
+-library(tidyverse)
+-
+-#-------------------------------------------------------------------------------
+-#------------------------------------------------------------------------------
+-# Args: inputFile outputFile
+-args <- commandArgs(trailingOnly = TRUE)
+-inputFile <- toString(args[1], width = NULL)
+-outputFile <- toString(args[2], width = NULL)
+-data <- read.csv(file = inputFile)
+-namedData <- data %>% mutate(V1 = recode(V1, "BASELINE" = "1"))  %>%  mutate(V1 = recode(V1, "MODIFIED" = "2"))
+-
+-n <- min(length((namedData%>%select(V1,V2) %>% filter(V1=="1"))$V2), length((namedData%>%select(V1,V2) %>% filter(V1=="2"))$V2))
+-B <- 10000
+-
+-#-------------------------------------------------------------------------------
+-#-------------------------------------------------------------------------------
+-autotest <- function(data, n, B)
+-{
+-  bb1 <- data %>% select(V1,V2) %>% filter(V1=="1")
+-  bb2 <- data %>% select(V1,V2) %>% filter(V1=="2")
+-  
+-  q1 <- replicate(B,bootstrap1(as.numeric(bb1$V2),n))
+-  q2 <- replicate(B,bootstrap1(as.numeric(bb2$V2),n))
+-  maxq1 <- apply(q1 ,1, quantile , probs = 0.999, type=2)
+-  maxq2 <- apply(q2 ,1, quantile , probs = 0.999, type=2)
+-  maxqs <- matrix(c(maxq1,maxq2), nrow=9, ncol=2)
+-  qmax <- apply(maxqs,1 ,max)
+-  t <- test(as.numeric(bb1$V2), as.numeric(bb2$V2))
+-  dec <- rep(0,9)
+-  for(l in 1:9){
+-    if(t[l]>qmax[l]){
+-      dec[l] <-dec[l]+1 
+-    }
+-  }   
+-  return(list(dec, t, qmax, maxq1, maxq2))
+-}
+-#-------------------------------------------------------------------------------
+-#-------------------------------------------------------------------------------
+-test <- function(td1,td2){
+-  q1 <- quantile(td1, probs=seq(0.1,0.9,0.1), names=FALSE, type=2)
+-  q2 <- quantile(td2, probs=seq(0.1,0.9,0.1), names=FALSE, type=2)
+-  t1 <- abs(q1-q2)
+-  return(t1)
+-}
+-bootstrap1 <- function(dat,n)
+-{
+-  x1 <- sample(dat, n, replace=TRUE)
+-  x2 <- sample(dat, n, replace=TRUE)
+-  
+-  return(test(x1, x2))
+-}
+-
+-
+-output <- autotest(namedData,n,B)
+-save(output, file=outputFile)
+-
+-
+-
++#library
++library(dplyr)
++
++#-------------------------------------------------------------------------------
++#------------------------------------------------------------------------------
++# Args: inputFile outputFile
++# A3: copy of RTLF_alpha_0_9.R. Lines marked "# A3" are the only changes.
++# A3: load the resolution check from the same directory as this script
++script_dir <- dirname(sub("--file=", "", grep("--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1]))
++source(file.path(script_dir, "resolution_check.R"))
++# A3: settings from the environment. RTLF_RES_MODE: full | no_uvf | no_r | off
++res_mode <- Sys.getenv("RTLF_RES_MODE", unset = "full")
++uf_min <- as.numeric(Sys.getenv("RTLF_UF_MIN", unset = "0.5"))   # placeholder, calibrate in A3
++seed <- Sys.getenv("RTLF_SEED", unset = "")
++if (nzchar(seed)) set.seed(as.integer(seed))   # A3: reproducible bootstrap when RTLF_SEED is set
++
++args <- commandArgs(trailingOnly = TRUE)
++inputFile <- toString(args[1], width = NULL)
++outputFile <- toString(args[2], width = NULL)
++data <- read.csv(file = inputFile)
++namedData <- data %>% mutate(V1 = recode(V1, "BASELINE" = "1"))  %>%  mutate(V1 = recode(V1, "MODIFIED" = "2"))
++
++n <- min(length((namedData%>%select(V1,V2) %>% filter(V1=="1"))$V2), length((namedData%>%select(V1,V2) %>% filter(V1=="2"))$V2))
++B <- 10000
++
++#-------------------------------------------------------------------------------
++#-------------------------------------------------------------------------------
++autotest <- function(data, n, B)
++{
++  bb1 <- data %>% select(V1,V2) %>% filter(V1=="1")
++  bb2 <- data %>% select(V1,V2) %>% filter(V1=="2")
++
++  q1 <- replicate(B,bootstrap1(as.numeric(bb1$V2),n))
++  q2 <- replicate(B,bootstrap1(as.numeric(bb2$V2),n))
++  maxq1 <- apply(q1 ,1, quantile , probs = 0.999, type=2)
++  maxq2 <- apply(q2 ,1, quantile , probs = 0.999, type=2)
++  maxqs <- matrix(c(maxq1,maxq2), nrow=9, ncol=2)
++  qmax <- apply(maxqs,1 ,max)
++  t <- test(as.numeric(bb1$V2), as.numeric(bb2$V2))
++  dec <- rep(0,9)
++  for(l in 1:9){
++    if(t[l]>qmax[l]){
++      dec[l] <-dec[l]+1
++    }
++  }
++  # A3: resolution-aware labels. Elements 1-5 of the result are unchanged.
++  res <- resolution_info(as.numeric(bb1$V2), as.numeric(bb2$V2))
++  R_used <- if (res_mode == "off") NA_real_ else res$R
++  labels <- label_deciles(dec, t, R_used, res$uvf, uf_min,
++                          use_uvf = (res_mode != "no_uvf"),
++                          use_r = (res_mode != "no_r"))
++  # post-A3 (2026-11-03): v2 mode replaces the labels; elements 1-5 and 7-8 are unchanged.
++  qmax_k <- as.numeric(Sys.getenv("RTLF_QMAX_K", "1"))
++  if (res_mode == "v2") labels <- label_deciles_v2(dec, qmax, res$R, qmax_k)
++  return(list(dec, t, qmax, maxq1, maxq2, labels, res$R, res$uvf))
++}
++#-------------------------------------------------------------------------------
++#-------------------------------------------------------------------------------
++test <- function(td1,td2){
++  q1 <- quantile(td1, probs=seq(0.1,0.9,0.1), names=FALSE, type=2)
++  q2 <- quantile(td2, probs=seq(0.1,0.9,0.1), names=FALSE, type=2)
++  t1 <- abs(q1-q2)
++  return(t1)
++}
++bootstrap1 <- function(dat,n)
++{
++  x1 <- sample(dat, n, replace=TRUE)
++  x2 <- sample(dat, n, replace=TRUE)
++
++  return(test(x1, x2))
++}
++
++
++output <- autotest(namedData,n,B)
++save(output, file=outputFile)
++

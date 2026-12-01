@@ -1,0 +1,90 @@
+runs read: 870 | leak files: 33 | null files: 25
+invalid results (exit code not 10/11/12, kept in the counts as failures): 0
+
+== NULL family (split-half, true nulls). exit 10 No Diff / 11 Diff / 12 Inconclusive
+ level |     baseline     |       full       |        v2       
+     0 |   25/0/0    (0%) |   25/0/0    (0%) |   25/0/0    (0%)
+    16 |   25/0/0    (0%) |   24/0/1    (4%) |   25/0/0    (0%)
+    64 |   25/0/0    (0%) |   22/0/3    (12%) |   25/0/0    (0%)
+   256 |   25/0/0    (0%) |   13/0/12   (48%) |   25/0/0    (0%)
+  1024 |   25/0/0    (0%) |    6/0/19   (76%) |   19/0/6    (24%)
+(each cell: 10/11/12 counts, then share of exit 12)
+
+== NULL: share of exit 12 by library x attack cell, v1 / v2, by level
+cell         files | L0    v1  v2 | L16   v1  v2 | L64   v1  v2 | L256  v1  v2 | L1024 v1  v2
+botan/B          2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 
+botan/L          1 | 0/1 0/1     | 1/1 0/1     | 1/1 0/1     | 1/1 0/1     | 1/1 1/1     | 
+botan/P          2 | 0/2 0/2     | 0/2 0/2     | 1/2 0/2     | 2/2 0/2     | 2/2 2/2     | 
+gnutls/B         2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 2/2 0/2     | 
+gnutls/L         1 | 0/1 0/1     | 0/1 0/1     | 0/1 0/1     | 0/1 0/1     | 0/1 0/1     | 
+gnutls/P         2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 1/2 0/2     | 2/2 0/2     | 
+mbed/B           2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 1/2 0/2     | 
+mbed/L           1 | 0/1 0/1     | 0/1 0/1     | 0/1 0/1     | 1/1 0/1     | 1/1 1/1     | 
+mbed/P           2 | 0/2 0/2     | 0/2 0/2     | 1/2 0/2     | 2/2 0/2     | 2/2 2/2     | 
+nss/B            2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 1/2 0/2     | 1/2 0/2     | 
+nss/L            1 | 0/1 0/1     | 0/1 0/1     | 0/1 0/1     | 1/1 0/1     | 1/1 0/1     | 
+nss/P            2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 2/2 0/2     | 2/2 0/2     | 
+tlslite/B        2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 1/2 0/2     | 
+tlslite/L        1 | 0/1 0/1     | 0/1 0/1     | 0/1 0/1     | 1/1 0/1     | 1/1 0/1     | 
+tlslite/P        2 | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 0/2 0/2     | 2/2 0/2     | 
+
+== NULL: baseline false positives (exit 11) by level
+  level 0: 0 of 25
+  level 16: 0 of 25
+  level 64: 0 of 25
+  level 256: 0 of 25
+  level 1024: 0 of 25
+
+== LEAK family (cell-level labels from the paper's code review)
+cell         files | native: baseline 11 | v1 12 | v2 12 | v2 11 (of files)
+botan/L          1 |                   1 |      0 |      0 | 1
+gnutls/P         6 |                   1 |      0 |      0 | 0
+nss/B           10 |                   6 |      0 |      0 | 6
+tlslite/B       10 |                   8 |      0 |      0 | 8
+tlslite/P        6 |                   0 |      0 |      0 | 0
+
+cells: 5; cells with at least one natively detected file: 4
+
+== LEAK: verdict counts per level (all leak files)
+ level |     baseline     |       full       |        v2       
+     0 |     17/16/0      |     18/15/0      |     18/15/0     
+    16 |     18/15/0      |     18/15/0      |     18/15/0     
+    64 |     18/15/0      |     18/15/0      |     18/15/0     
+   256 |     18/15/0      |     13/15/5      |     18/15/0     
+  1024 |     18/15/0      |      6/15/12     |     18/15/0     
+
+== SILENT MISSES: natively detected leak files the baseline stops detecting (exit 10)
+ level  det.files  base 11  misses | v2 on misses 10/11/12 | v1 on misses 10/11/12
+    16         16       15       1 |      1/0/0        |      1/0/0
+    64         16       15       1 |      1/0/0        |      1/0/0
+   256         16       15       1 |      1/0/0        |      1/0/0
+  1024         16       15       1 |      1/0/0        |      0/0/1
+
+silent misses in total: 4; v2 returns 11/12 on 0 (0%); v1 on 1 (25%)
+where the baseline returns 11 (detected files, all levels): v2 returns 11 in 75 of 76
+
+files NOT detected natively (leak files, baseline 10 or 12 at level 0):
+    ('gnutls', 'P', '00') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('gnutls', 'P', '01') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('gnutls', 'P', '02') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('gnutls', 'P', '03') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('gnutls', 'P', '05') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('nss', 'B', '02') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('nss', 'B', '03') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('nss', 'B', '04') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('nss', 'B', '07') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'B', '03') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'B', '04') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'P', '00') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'P', '01') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'P', '02') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'P', '03') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'P', '04') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+    ('tlslite', 'P', '05') native codes b/v1/v2: 10 10 10 | v2 at L16:10,L64:10,L256:10,L1024:10
+
+== mean elapsed_s per mode (loaded machine, NOT a clean cost measurement)
+  baseline: 243 s over 290 runs
+  full: 243 s over 290 runs
+  v2: 243 s over 290 runs
+
+wrote raw/a3_realsw/runs/summary_realsw_runs.csv

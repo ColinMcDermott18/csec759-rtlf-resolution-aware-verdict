@@ -1,0 +1,163 @@
+"case","config","run","decile","dec","t","qmax","label"
+"null_100us","baseline","1",1,0,0,0,NA
+"null_100us","baseline","1",2,0,0,0,NA
+"null_100us","baseline","1",3,0,1e+05,1e+05,NA
+"null_100us","baseline","1",4,0,0,1e+05,NA
+"null_100us","baseline","1",5,0,0,0,NA
+"null_100us","baseline","1",6,0,0,1e+05,NA
+"null_100us","baseline","1",7,0,0,1e+05,NA
+"null_100us","baseline","1",8,0,0,1e+05,NA
+"null_100us","baseline","1",9,0,2e+05,4e+05,NA
+"null_100us","baseline","2",1,0,0,0,NA
+"null_100us","baseline","2",2,0,0,0,NA
+"null_100us","baseline","2",3,0,1e+05,1e+05,NA
+"null_100us","baseline","2",4,0,0,1e+05,NA
+"null_100us","baseline","2",5,0,0,0,NA
+"null_100us","baseline","2",6,0,0,1e+05,NA
+"null_100us","baseline","2",7,0,0,1e+05,NA
+"null_100us","baseline","2",8,0,0,1e+05,NA
+"null_100us","baseline","2",9,0,2e+05,4e+05,NA
+"null_100us","baseline","3",1,0,0,0,NA
+"null_100us","baseline","3",2,0,0,0,NA
+"null_100us","baseline","3",3,0,1e+05,1e+05,NA
+"null_100us","baseline","3",4,0,0,1e+05,NA
+"null_100us","baseline","3",5,0,0,0,NA
+"null_100us","baseline","3",6,0,0,1e+05,NA
+"null_100us","baseline","3",7,0,0,1e+05,NA
+"null_100us","baseline","3",8,0,0,1e+05,NA
+"null_100us","baseline","3",9,0,2e+05,4e+05,NA
+"null_100us","full","1",1,0,0,0,"Inconclusive"
+"null_100us","full","1",2,0,0,0,"Inconclusive"
+"null_100us","full","1",3,0,1e+05,1e+05,"Inconclusive"
+"null_100us","full","1",4,0,0,1e+05,"Inconclusive"
+"null_100us","full","1",5,0,0,0,"Inconclusive"
+"null_100us","full","1",6,0,0,1e+05,"Inconclusive"
+"null_100us","full","1",7,0,0,1e+05,"Inconclusive"
+"null_100us","full","1",8,0,0,1e+05,"Inconclusive"
+"null_100us","full","1",9,0,2e+05,4e+05,"No Diff"
+"null_100us","full","2",1,0,0,0,"Inconclusive"
+"null_100us","full","2",2,0,0,0,"Inconclusive"
+"null_100us","full","2",3,0,1e+05,1e+05,"Inconclusive"
+"null_100us","full","2",4,0,0,1e+05,"Inconclusive"
+"null_100us","full","2",5,0,0,0,"Inconclusive"
+"null_100us","full","2",6,0,0,1e+05,"Inconclusive"
+"null_100us","full","2",7,0,0,1e+05,"Inconclusive"
+"null_100us","full","2",8,0,0,1e+05,"Inconclusive"
+"null_100us","full","2",9,0,2e+05,4e+05,"No Diff"
+"null_100us","full","3",1,0,0,0,"Inconclusive"
+"null_100us","full","3",2,0,0,0,"Inconclusive"
+"null_100us","full","3",3,0,1e+05,1e+05,"Inconclusive"
+"null_100us","full","3",4,0,0,1e+05,"Inconclusive"
+"null_100us","full","3",5,0,0,0,"Inconclusive"
+"null_100us","full","3",6,0,0,1e+05,"Inconclusive"
+"null_100us","full","3",7,0,0,1e+05,"Inconclusive"
+"null_100us","full","3",8,0,0,1e+05,"Inconclusive"
+"null_100us","full","3",9,0,2e+05,4e+05,"No Diff"
+"null_100us","off","1",1,0,0,0,"No Diff"
+"null_100us","off","1",2,0,0,0,"No Diff"
+"null_100us","off","1",3,0,1e+05,1e+05,"No Diff"
+"null_100us","off","1",4,0,0,1e+05,"No Diff"
+"null_100us","off","1",5,0,0,0,"No Diff"
+"null_100us","off","1",6,0,0,1e+05,"No Diff"
+"null_100us","off","1",7,0,0,1e+05,"No Diff"
+"null_100us","off","1",8,0,0,1e+05,"No Diff"
+"null_100us","off","1",9,0,2e+05,4e+05,"No Diff"
+"null_100us","off","2",1,0,0,0,"No Diff"
+"null_100us","off","2",2,0,0,0,"No Diff"
+"null_100us","off","2",3,0,1e+05,1e+05,"No Diff"
+"null_100us","off","2",4,0,0,1e+05,"No Diff"
+"null_100us","off","2",5,0,0,0,"No Diff"
+"null_100us","off","2",6,0,0,1e+05,"No Diff"
+"null_100us","off","2",7,0,0,1e+05,"No Diff"
+"null_100us","off","2",8,0,0,1e+05,"No Diff"
+"null_100us","off","2",9,0,2e+05,4e+05,"No Diff"
+"null_100us","off","3",1,0,0,0,"No Diff"
+"null_100us","off","3",2,0,0,0,"No Diff"
+"null_100us","off","3",3,0,1e+05,1e+05,"No Diff"
+"null_100us","off","3",4,0,0,1e+05,"No Diff"
+"null_100us","off","3",5,0,0,0,"No Diff"
+"null_100us","off","3",6,0,0,1e+05,"No Diff"
+"null_100us","off","3",7,0,0,1e+05,"No Diff"
+"null_100us","off","3",8,0,0,1e+05,"No Diff"
+"null_100us","off","3",9,0,2e+05,4e+05,"No Diff"
+"null_native","baseline","1",1,0,1055,2898,NA
+"null_native","baseline","1",2,0,1111,6374.5,NA
+"null_native","baseline","1",3,0,8544,28467,NA
+"null_native","baseline","1",4,0,17289,65855,NA
+"null_native","baseline","1",5,0,7748,45515,NA
+"null_native","baseline","1",6,0,20920,64777,NA
+"null_native","baseline","1",7,0,7328,25263,NA
+"null_native","baseline","1",8,0,7662,30112,NA
+"null_native","baseline","1",9,0,212507,418854,NA
+"null_native","baseline","2",1,0,1055,2914.5,NA
+"null_native","baseline","2",2,0,1111,6633.5,NA
+"null_native","baseline","2",3,0,8544,28511,NA
+"null_native","baseline","2",4,0,17289,66363.5,NA
+"null_native","baseline","2",5,0,7748,45106.5,NA
+"null_native","baseline","2",6,0,20920,65448.5,NA
+"null_native","baseline","2",7,0,7328,25384,NA
+"null_native","baseline","2",8,0,7662,30593.5,NA
+"null_native","baseline","2",9,0,212507,421351,NA
+"null_native","baseline","3",1,0,1055,2919.5,NA
+"null_native","baseline","3",2,0,1111,6509.5,NA
+"null_native","baseline","3",3,0,8544,27933,NA
+"null_native","baseline","3",4,0,17289,66249,NA
+"null_native","baseline","3",5,0,7748,45732,NA
+"null_native","baseline","3",6,0,20920,64495.5,NA
+"null_native","baseline","3",7,0,7328,26223,NA
+"null_native","baseline","3",8,0,7662,29073.5,NA
+"null_native","baseline","3",9,0,212507,428776.5,NA
+"null_native","full","1",1,0,1055,2948.5,"No Diff"
+"null_native","full","1",2,0,1111,6424.5,"No Diff"
+"null_native","full","1",3,0,8544,30277,"No Diff"
+"null_native","full","1",4,0,17289,65209.5,"No Diff"
+"null_native","full","1",5,0,7748,45764,"No Diff"
+"null_native","full","1",6,0,20920,66898.5,"No Diff"
+"null_native","full","1",7,0,7328,26721,"No Diff"
+"null_native","full","1",8,0,7662,29956,"No Diff"
+"null_native","full","1",9,0,212507,415317.5,"No Diff"
+"null_native","full","2",1,0,1055,2957,"No Diff"
+"null_native","full","2",2,0,1111,6255.5,"No Diff"
+"null_native","full","2",3,0,8544,29780,"No Diff"
+"null_native","full","2",4,0,17289,67858,"No Diff"
+"null_native","full","2",5,0,7748,43566.5,"No Diff"
+"null_native","full","2",6,0,20920,67766.5,"No Diff"
+"null_native","full","2",7,0,7328,25381,"No Diff"
+"null_native","full","2",8,0,7662,29837.5,"No Diff"
+"null_native","full","2",9,0,212507,408632.5,"No Diff"
+"null_native","full","3",1,0,1055,2933,"No Diff"
+"null_native","full","3",2,0,1111,6323,"No Diff"
+"null_native","full","3",3,0,8544,29035,"No Diff"
+"null_native","full","3",4,0,17289,71739,"No Diff"
+"null_native","full","3",5,0,7748,46024.5,"No Diff"
+"null_native","full","3",6,0,20920,65046.5,"No Diff"
+"null_native","full","3",7,0,7328,25019,"No Diff"
+"null_native","full","3",8,0,7662,29042.5,"No Diff"
+"null_native","full","3",9,0,212507,425335,"No Diff"
+"null_native","off","1",1,0,1055,2948.5,"No Diff"
+"null_native","off","1",2,0,1111,6424.5,"No Diff"
+"null_native","off","1",3,0,8544,30277,"No Diff"
+"null_native","off","1",4,0,17289,65209.5,"No Diff"
+"null_native","off","1",5,0,7748,45764,"No Diff"
+"null_native","off","1",6,0,20920,66898.5,"No Diff"
+"null_native","off","1",7,0,7328,26721,"No Diff"
+"null_native","off","1",8,0,7662,29956,"No Diff"
+"null_native","off","1",9,0,212507,415317.5,"No Diff"
+"null_native","off","2",1,0,1055,2957,"No Diff"
+"null_native","off","2",2,0,1111,6255.5,"No Diff"
+"null_native","off","2",3,0,8544,29780,"No Diff"
+"null_native","off","2",4,0,17289,67858,"No Diff"
+"null_native","off","2",5,0,7748,43566.5,"No Diff"
+"null_native","off","2",6,0,20920,67766.5,"No Diff"
+"null_native","off","2",7,0,7328,25381,"No Diff"
+"null_native","off","2",8,0,7662,29837.5,"No Diff"
+"null_native","off","2",9,0,212507,408632.5,"No Diff"
+"null_native","off","3",1,0,1055,2933,"No Diff"
+"null_native","off","3",2,0,1111,6323,"No Diff"
+"null_native","off","3",3,0,8544,29035,"No Diff"
+"null_native","off","3",4,0,17289,71739,"No Diff"
+"null_native","off","3",5,0,7748,46024.5,"No Diff"
+"null_native","off","3",6,0,20920,65046.5,"No Diff"
+"null_native","off","3",7,0,7328,25019,"No Diff"
+"null_native","off","3",8,0,7662,29042.5,"No Diff"
+"null_native","off","3",9,0,212507,425335,"No Diff"

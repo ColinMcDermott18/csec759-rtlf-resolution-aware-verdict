@@ -1,0 +1,29 @@
+runs read: 36 | files: 18 | invalid: 0 []
+
+file               | 50k: base/v1/v2 | 500k: base/v2 | elapsed s (base, v2)
+gnutls/P/00        | 10/10/10         | 10/10           | 2554.3, 2560.9
+gnutls/P/01        | 10/10/10         | 10/10           | 2554.9, 2553.7
+gnutls/P/02        | 10/10/10         | 11/11           | 2553.8, 2558.5
+gnutls/P/03        | 10/10/10         | 10/10           | 2554.0, 2555.7
+gnutls/P/04        | 11/10/10         | 11/11           | 2547.2, 2559.3
+gnutls/P/05        | 10/10/10         | 11/11           | 2559.2, 2556.8
+nss/B/02           | 10/10/10         | 10/10           | 2540.3, 2539.3
+nss/B/03           | 10/10/10         | 10/10           | 2547.7, 2656.7
+nss/B/04           | 10/10/10         | 10/10           | 2539.1, 2542.5
+nss/B/07           | 10/10/10         | 10/10           | 2535.7, 2535.9
+tlslite/B/03       | 10/10/10         | 10/10           | 2506.3, 2506.0
+tlslite/B/04       | 10/10/10         | 10/10           | 2501.8, 2504.8
+tlslite/P/00       | 10/10/10         | 11/11           | 2530.0, 2533.4
+tlslite/P/01       | 10/10/10         | 11/11           | 2529.7, 2528.0
+tlslite/P/02       | 10/10/10         | 11/11           | 2525.3, 2527.3
+tlslite/P/03       | 10/10/10         | 10/10           | 2521.6, 2525.4
+tlslite/P/04       | 10/10/10         | 10/10           | 2521.3, 2524.7
+tlslite/P/05       | 10/10/10         | 10/10           | 2523.2, 2499.4
+
+per cell: files, 500k baseline detects (11), v2 detects (11), v2 exit 12, baseline-v2 disagreements
+  gnutls/P: 6 files, 3, 3, 0, 0
+  nss/B: 4 files, 0, 0, 0, 0
+  tlslite/B: 2 files, 0, 0, 0, 0
+  tlslite/P: 6 files, 3, 3, 0, 0
+
+total: 18 files; baseline detects 6; v2 detects 6; v2 exit 12 on 0; disagreements 0

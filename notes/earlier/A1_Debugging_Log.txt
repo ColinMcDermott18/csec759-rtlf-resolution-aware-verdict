@@ -1,0 +1,37 @@
+Issue 1: t-test and RTLF silently missing from experiment2b.sh output 
+Symptom: comparison table showed only dudect, mona, tlsfuzzer -- no error
+printed anywhere.
+ 
+Hypothesis 1 (rejected): reporter (collectResults.py) failing to parse or
+locate result files due to a pathing/naming mismatch. Ruled out by reading
+collectResults.py directly out of the timing-reporter image and confirming
+it works by substring-matching file contents against codes "10"/"11"; xxd
+inspection showed dudect/mona files contained "10" while t-test/RTLF files
+contained "1" -- a value the reporter never checks for.
+ 
+Hypothesis 2 (partially wrong, but useful): stale cached result from a
+prior failed run (analyzeRealMeasurements.py skips re-analysis if a result
+file already exists). Deleting and rerunning still produced "1", ruling
+this out as the root cause, though it correctly identified that stale
+files need clearing before any fix can be verified.
+ 
+Root cause (confirmed): analyzeRealMeasurements.py's call_tool() returns
+result.returncode directly from the underlying Rscript call. Running the
+Rscript by hand (bypassing the Python wrapper's capture_output=True, which
+was silently swallowing stderr) produced:
+  "Error in library(tidyverse) : there is no package called 'tidyverse'"
+The Dockerfile's `install.packages('tidyverse', ...)` silently fails to
+compile 3 of ~28 sub-packages on this Alpine base (systemfonts: GCC13/LTO
+incompatibility; fs: missing libuv; arrow: missing bash/full C++ toolchain),
+and R's install.packages() does not propagate this as a nonzero exit code,
+so the Docker build "succeeds" without a working tidyverse.
+ 
+Fix: both t-test.R and RTLF_alpha_0_9.R only use four dplyr functions
+(%>%, mutate, recode, select, filter). Replaced `library(tidyverse)` with
+`library(dplyr)` in both files inside a running container, then
+`docker commit`.
+ 
+Verification: confirmed dplyr loads without error; confirmed a manual
+Rscript call now exits 10/11 (checked via xxd on the result file, not by
+trusting the wrapper's "Completed processing" message); re-pulled the file
+directly from the committed image afterward to confirm persistence.

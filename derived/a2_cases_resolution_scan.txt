@@ -1,0 +1,11 @@
+file,rows,distinct,uvf,all_integer,R
+"datasets/A2_discrete_data/control/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,840550,0.8406,True,2
+"datasets/A2_discrete_data/primary_100us_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,428,0.0004,True,100000
+"datasets/A2_discrete_data/primary_100us_seed2/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,429,0.0004,True,100000
+"datasets/A2_discrete_data/primary_100us_seed3/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,428,0.0004,True,100000
+"datasets/A2_discrete_data/sweep_1000ns_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,25613,0.0256,True,1000
+"datasets/A2_discrete_data/sweep_2000ns_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,14465,0.0145,True,2000
+"datasets/A2_discrete_data/sweep_25000ns_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,1560,0.0016,True,25000
+"datasets/A2_discrete_data/sweep_500000ns_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,94,0.0001,True,500000
+"datasets/A2_discrete_data/sweep_5000ns_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,6594,0.0066,True,5000
+"datasets/A2_discrete_data/variant_10us_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv",1000000,3578,0.0036,True,10000

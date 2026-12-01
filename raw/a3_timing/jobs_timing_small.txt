@@ -1,0 +1,12 @@
+rt_gnutls_P_p02_n000500 baseline 1
+rt_gnutls_P_p02_n000500 v2 1
+rt_gnutls_P_p02_n001500 baseline 1
+rt_gnutls_P_p02_n001500 v2 1
+rt_gnutls_P_p02_n000500 baseline 2
+rt_gnutls_P_p02_n000500 v2 2
+rt_gnutls_P_p02_n001500 baseline 2
+rt_gnutls_P_p02_n001500 v2 2
+rt_gnutls_P_p02_n000500 baseline 3
+rt_gnutls_P_p02_n000500 v2 3
+rt_gnutls_P_p02_n001500 baseline 3
+rt_gnutls_P_p02_n001500 v2 3

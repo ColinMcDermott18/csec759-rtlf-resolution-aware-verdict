@@ -1,0 +1,12 @@
+case: primary_100us_seed2
+bin_width_ns: 100000
+seed: 2
+rtlf_tool: 1b (RTLF_alpha_0_9.R, alpha = 0.9%, B = 10000), threads: 4
+prep_command: python3 scripts/coarsen.py "datasets/MatrixSSL-4.6.0-Bleichenbacher/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv" <case_dir>/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv --bin-width 100000 --seed 2
+rtlf_command: docker run --rm -v <case_dir>:/data timing-analyzer-real /data/ 1b 4
+driver: scripts/run_a2_sweep.sh or scripts/run_a2_boundary_narrow.sh
+input_csv_mtime: 2026-09-25T20:28:59Z
+result_mtime (approx. end): 2026-09-25T20:51:05Z
+rtlf_result_code: 10
+NOTE: reconstructed afterwards from file timestamps and driver scripts;
+      original console output was not captured for this run.

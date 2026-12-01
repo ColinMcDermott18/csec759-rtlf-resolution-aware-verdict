@@ -1,0 +1,11 @@
+source("tools/analyzer/r-files/resolution_check.R")
+a <- commandArgs(trailingOnly = TRUE)
+ld <- function(f) { e <- new.env(); nm <- load(f, e); get(nm[1], e) }
+v <- ld(a[1]); fu <- ld(a[2])
+same <- identical(v[[1]], fu[[1]]) && identical(v[[2]], fu[[2]]) && identical(v[[3]], fu[[3]])
+exp <- label_deciles_v2(fu[[1]], fu[[3]], fu[[7]], 1)
+ok <- identical(v[[6]], exp)
+cat("dec, t, qmax identical to the full run:", same, "\n")
+cat("v2 labels equal the replay of that run:", ok, "\n")
+cat("v2 labels:", v[[6]], "\n")
+if (!(same && ok)) quit(status = 1)

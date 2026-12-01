@@ -1,0 +1,16 @@
+This project was done individually, all work done towards this was my own.
+
+- Experiment design, case selection, and all runs: raw/a2_discrete_data/
+- Scripts (written with AI assistance, run and verified by me): /scripts
+- Results and checks: derived/a2_discrete_data_deciles.csv
+- Report: report.pdf
+- Notes: notes/
+
+
+Reused from A1:
+- Artifact environment and Docker images
+- MatrixSSL-4.6.0 Bleichenbacher dataset and the experiment 2b reproduction (6 of 10 pairs Diff)
+
+External Material:
+- RTLF artifact and dataset by Dunsche et al.
+- AI assistance: see notes/ai-use.md

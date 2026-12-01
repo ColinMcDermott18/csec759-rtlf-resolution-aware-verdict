@@ -1,0 +1,54 @@
+JITTERED cases (uniform [0,L) added to floored data). Codes: 10 No Diff, 11 Diff, 12 Inconclusive
+
+== NULLS (11 = false positive, 12 = false Inconclusive)
+ level      mode |   n   10   11   12  MISS
+   256  baseline |  30   30    0    0     0
+   256        v2 |  30   30    0    0     0
+  1024  baseline |  30   30    0    0     0
+  1024        v2 |  30   30    0    0     0
+
+== LEAKS (10 = silent miss)
+ level      mode |   n   10   11   12  MISS
+   256  baseline |  15    0   15    0     0
+   256        v2 |  15    0   15    0     0
+  1024  baseline |  15    0   15    0     0
+  1024        v2 |  15    0   15    0     0
+
+== LEAKS, same files, FLOORED but not jittered (from summary_leak_runs.csv)
+ level      mode |   n   10   11   12
+   256  baseline |  15    8    7    0
+   256        v2 |  15    0    7    8
+  1024  baseline |  15   11    4    0
+  1024        v2 |  15    0    4   11
+
+== per leak file at each level (baseline/v2 jittered | baseline/v2 floored)
+  500k-same-mean         it152   L256   11/11 | 11/11
+  500k-same-mean         it152   L1024  11/11 | 11/11
+  500k-same-mean         it168   L256   11/11 | 11/11
+  500k-same-mean         it168   L1024  11/11 | 11/11
+  500k-same-mean         it595   L256   11/11 | 11/11
+  500k-same-mean         it595   L1024  11/11 | 11/11
+  500k-shift-0p9pct      it152   L256   11/11 | 10/12
+  500k-shift-0p9pct      it152   L1024  11/11 | 10/12
+  500k-shift-0p9pct      it168   L256   11/11 | 10/12
+  500k-shift-0p9pct      it168   L1024  11/11 | 10/12
+  500k-shift-0p9pct      it595   L256   11/11 | 11/11
+  500k-shift-0p9pct      it595   L1024  11/11 | 10/12
+  500k-shift-1pct        it152   L256   11/11 | 10/12
+  500k-shift-1pct        it152   L1024  11/11 | 10/12
+  500k-shift-1pct        it168   L256   11/11 | 10/12
+  500k-shift-1pct        it168   L1024  11/11 | 10/12
+  500k-shift-1pct        it595   L256   11/11 | 10/12
+  500k-shift-1pct        it595   L1024  11/11 | 10/12
+  500k-shift-5pct        it152   L256   11/11 | 10/12
+  500k-shift-5pct        it152   L1024  11/11 | 10/12
+  500k-shift-5pct        it168   L256   11/11 | 11/11
+  500k-shift-5pct        it168   L1024  11/11 | 10/12
+  500k-shift-5pct        it595   L256   11/11 | 11/11
+  500k-shift-5pct        it595   L1024  11/11 | 11/11
+  500k-tail              it152   L256   11/11 | 10/12
+  500k-tail              it152   L1024  11/11 | 10/12
+  500k-tail              it168   L256   11/11 | 11/11
+  500k-tail              it168   L1024  11/11 | 10/12
+  500k-tail              it595   L256   11/11 | 10/12
+  500k-tail              it595   L1024  11/11 | 10/12

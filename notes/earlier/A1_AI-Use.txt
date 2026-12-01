@@ -1,0 +1,13 @@
+AI Use Disclosure
+ 
+Tool used: Claude (Anthropic) used throughout this assignment for planning, debugging assistance, and drafting.
+ 
+What it was used for:
+- Assessing whether the Dunsche et al. paper and its artifact were a suitable, tractable target for this assignment before committing to it.
+- Producing an initial phase-by-phase action plan mapped to the rubric.
+- Step-by-step debugging assistance while working through the issues recorded in debugging_log.txt (diagnosing the missing-tidyverse defect).
+- Assisted drafting the skeleton of the written report (Q1-Q8), the environment/ documentation,the scripts/commands_used.txt listing, and LaTeX/BibTeX snippets for the final report document.
+ 
+One suggestion verified independently before accepting it:
+Claude hypothesized that the "1" byte appearing in place of the expected "10"/"11" result codes was caused by a failed `library(tidyverse)` call inside the R scripts. Rather than accepting this and applying a fix immediately, I ran the exact Rscript command by hand outside the Python wrapper and confirmed the literal error message ("Error in
+library(tidyverse) : there is no package called 'tidyverse'") myself before making any change to the Docker image.

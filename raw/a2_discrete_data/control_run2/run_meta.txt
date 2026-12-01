@@ -1,0 +1,13 @@
+case: control_run2
+bin_width_ns: 0
+seed: 0
+rtlf_tool: 1b (RTLF_alpha_0_9.R, alpha = 0.9%, B = 10000)
+threads: 4
+image_id: sha256:2b81f6f93bc98de880438bdf8494fd4c7300b049ca1f7e105e29bf40d77b635f
+host: colin-pc
+prep_command: cp "datasets/MatrixSSL-4.6.0-Bleichenbacher/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv" "/home/colin/Artifacts-With-Great-Power-Come-Great-Side-Channels/raw/a2_discrete_data/control_run2/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv"
+rtlf_command: docker run --rm -v /home/colin/Artifacts-With-Great-Power-Come-Great-Side-Channels/raw/a2_discrete_data/control_run2:/data timing-analyzer-real /data/ 1b 4
+start_utc: 2026-10-03T18:15:21Z
+docker_exit_status: 0
+end_utc: 2026-10-03T18:49:03Z
+rtlf_result_code: 11

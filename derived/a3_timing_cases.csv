@@ -1,0 +1,5 @@
+case,source_file,rows_per_class
+rt_gnutls_P_p02_n005000,InvPadValMac-[0]-0-59vsValPadInvMac-[0]-0-59.csv,5000
+rt_gnutls_P_p02_n015000,InvPadValMac-[0]-0-59vsValPadInvMac-[0]-0-59.csv,15000
+rt_gnutls_P_p02_n050000,InvPadValMac-[0]-0-59vsValPadInvMac-[0]-0-59.csv,50000
+rt_gnutls_P_p02_n150000,InvPadValMac-[0]-0-59vsValPadInvMac-[0]-0-59.csv,150000

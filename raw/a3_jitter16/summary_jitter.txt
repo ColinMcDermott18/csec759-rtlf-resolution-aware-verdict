@@ -1,0 +1,12 @@
+JITTERED cases (uniform [0,L) added to floored data). Codes: 10 No Diff, 11 Diff, 12 Inconclusive
+
+== NULLS (11 = false positive, 12 = false Inconclusive)
+ level      mode |   n   10   11   12  MISS
+
+== LEAKS (10 = silent miss)
+ level      mode |   n   10   11   12  MISS
+
+== LEAKS, same files, FLOORED but not jittered (from summary_leak_runs.csv)
+ level      mode |   n   10   11   12
+
+== per leak file at each level (baseline/v2 jittered | baseline/v2 floored)

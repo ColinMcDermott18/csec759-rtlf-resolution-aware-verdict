@@ -1,0 +1,24 @@
+raw/a3_heldout/leak/lk_500k-shift-1pct_it152_L0/full_s1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv.result-rtlf-alpha-0-9-res.RDATA 
+R = 2  uvf = 0.01705 
+ decile gap threshold rtlf   v1   v2
+      1  30      12.0 Diff Diff Diff
+      2  28      10.0 Diff Diff Diff
+      3  28       8.0 Diff Diff Diff
+      4  31       8.0 Diff Diff Diff
+      5  28       8.0 Diff Diff Diff
+      6  32      10.0 Diff Diff Diff
+      7  32      12.0 Diff Diff Diff
+      8  28      15.0 Diff Diff Diff
+      9  28      16.5 Diff Diff Diff
+raw/a3_heldout/leak/lk_500k-shift-1pct_it152_L1024/full_s1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv.result-rtlf-alpha-0-9-res.RDATA 
+R = 1024  uvf = 0.00029 
+ decile gap threshold    rtlf           v1           v2
+      1   0      1024 No Diff Inconclusive Inconclusive
+      2   0         0 No Diff Inconclusive Inconclusive
+      3   0         0 No Diff Inconclusive Inconclusive
+      4   0         0 No Diff Inconclusive Inconclusive
+      5   0         0 No Diff Inconclusive Inconclusive
+      6   0         0 No Diff Inconclusive Inconclusive
+      7   0         0 No Diff Inconclusive Inconclusive
+      8   0      1024 No Diff Inconclusive Inconclusive
+      9   0         0 No Diff Inconclusive Inconclusive

@@ -1,0 +1,33 @@
+diff --git a/tools/analyzer/scripts/analyzeRealMeasurements.py b/tools/analyzer/scripts/analyzeRealMeasurements.py
+index 1085479..ac052a7 100644
+--- a/tools/analyzer/scripts/analyzeRealMeasurements.py
++++ b/tools/analyzer/scripts/analyzeRealMeasurements.py
+@@ -8,6 +8,7 @@ tool_mapping = {
+     "1b" : 'rtlf-alpha-0-9',
+     "1c" : 'rtlf-alpha-9',
+     "1d" : 'rtlf-alpha-18',
++    "1e" : 'rtlf-alpha-0-9-res',
+     "2" : 'dudect',
+     "3" : 'mona',
+     "4" : 't-test',
+@@ -37,6 +38,11 @@ def call_tool(file_path, tool_index):
+         result_R_Data = file_path + ".result-" + tool_mapping.get(tool_index) + ".RDATA"
+         result = subprocess.run("Rscript /analyzer/r-files/RTLF_alpha_18.R " + file_path + " " + result_R_Data + " && Rscript /analyzer/r-files/readRData.R " + result_R_Data, capture_output=True, text=True, shell=True)
+         return result.returncode
++    elif tool_index == "1e":
++        file_path = "'" + file_path + "'"
++        result_R_Data = file_path + ".result-" + tool_mapping.get(tool_index) + ".RDATA"
++        result = subprocess.run("Rscript /analyzer/r-files/RTLF_alpha_0_9_res.R " + file_path + " " + result_R_Data + " && Rscript /analyzer/r-files/readRData_res.R " + result_R_Data, capture_output=True, text=True, shell=True)
++        return result.returncode
+     elif tool_index == "2":
+         file_path = "'" + file_path + "'"
+         result = subprocess.run("/analyzer/dudect/dudect_r_comparison_-O2 " + file_path, capture_output=True, text=True, shell=True)
+@@ -108,7 +114,7 @@ if __name__ == "__main__":
+         print("Usage: <directory_path> <tool_index> <num_threads>")
+         print("  <directory_path> : Path to the directory containing CSV files.")
+         print("  <tool_index>     : Index of the tool to use for analysis.")
+-        print("                     1a : rtlf-alpha<<0.9%, 1b : rtlf-alpha<0.9%, 1c : rtlf-alpha<9%, 1d : rtlf-alpha<18%, 2: dudect, 3: mona, 4: t-test, 5a: tlsfuzzer, 5b: tlsfuzzer-bonferroni")
++        print("                     1a : rtlf-alpha<<0.9%, 1b : rtlf-alpha<0.9%, 1c : rtlf-alpha<9%, 1d : rtlf-alpha<18%, 1e : rtlf-alpha<0.9% with resolution check (A3), 2: dudect, 3: mona, 4: t-test, 5a: tlsfuzzer, 5b: tlsfuzzer-bonferroni")
+         print("  <num_threads>    : Number of threads to use for parallel processing.")
+         sys.exit(1)
+ 

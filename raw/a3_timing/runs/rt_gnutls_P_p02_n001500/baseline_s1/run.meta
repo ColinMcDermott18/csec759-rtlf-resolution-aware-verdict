@@ -1,0 +1,12 @@
+case: rt_gnutls_P_p02_n001500
+config: baseline
+tool: 1b
+run_index_or_seed: 1
+note: baseline ignores the seed (original RTLF never sets one)
+start_utc: 2026-11-11T18:35:05Z
+end_utc: 2026-11-11T18:35:12Z
+elapsed_s: 7.9
+result_code: 10
+image_id: sha256:2b81f6f93bc98de880438bdf8494fd4c7300b049ca1f7e105e29bf40d77b635f
+input: datasets/A3_cases/rt_gnutls_P_p02_n001500/data.csv
+budget: B=10000 bootstrap, alpha 0.9% (RTLF_alpha_0_9)

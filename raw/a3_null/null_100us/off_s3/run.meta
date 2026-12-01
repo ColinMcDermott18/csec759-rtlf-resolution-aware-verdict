@@ -1,0 +1,12 @@
+case: null_100us
+config: off
+tool: 1e
+run_index_or_seed: 3
+note: baseline ignores the seed (original RTLF never sets one)
+start_utc: 2026-10-20T16:58:18Z
+end_utc: 2026-10-20T17:10:23Z
+elapsed_s: 724.7
+result_code: 10
+image_id: sha256:2b81f6f93bc98de880438bdf8494fd4c7300b049ca1f7e105e29bf40d77b635f
+input: datasets/A3_cases/null_100us/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv
+budget: B=10000 bootstrap, alpha 0.9% (RTLF_alpha_0_9)

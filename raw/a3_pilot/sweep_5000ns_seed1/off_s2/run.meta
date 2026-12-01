@@ -1,0 +1,12 @@
+case: sweep_5000ns_seed1
+config: off
+tool: 1e
+run_index_or_seed: 2
+note: baseline ignores the seed (original RTLF never sets one)
+start_utc: 2026-10-15T17:18:42Z
+end_utc: 2026-10-15T17:46:53Z
+elapsed_s: 1690.8
+result_code: 11
+image_id: sha256:2b81f6f93bc98de880438bdf8494fd4c7300b049ca1f7e105e29bf40d77b635f
+input: datasets/A2_discrete_data/sweep_5000ns_seed1/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv
+budget: B=10000 bootstrap, alpha 0.9% (RTLF_alpha_0_9)

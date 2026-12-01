@@ -1,0 +1,12 @@
+case: nul_f1a-shift-5pct_it595_L256
+config: full
+tool: 1e
+run_index_or_seed: 1
+note: baseline ignores the seed (original RTLF never sets one)
+start_utc: 2026-11-03T15:31:32Z
+end_utc: 2026-11-03T15:32:55Z
+elapsed_s: 83.8
+result_code: 12
+image_id: sha256:2b81f6f93bc98de880438bdf8494fd4c7300b049ca1f7e105e29bf40d77b635f
+input: datasets/A3_cases/nul_f1a-shift-5pct_it595_L256/data.csv
+budget: B=10000 bootstrap, alpha 0.9% (RTLF_alpha_0_9)

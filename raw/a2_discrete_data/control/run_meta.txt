@@ -1,0 +1,14 @@
+case: control
+bin_width_ns: 0
+seed: -
+rtlf_tool: 1b (RTLF_alpha_0_9.R, alpha = 0.9%, B = 10000), threads: 4
+prep_command: cp "datasets/MatrixSSL-4.6.0-Bleichenbacher/Invalid_TLS_version_in_PMSvsCorrectly_formatted_PKCS#1_PMS_message.csv" <case_dir>/
+rtlf_command: docker run --rm -v <case_dir>:/data timing-analyzer-real /data/ 1b 4
+driver: scripts/run_a2_sweep.sh or scripts/run_a2_boundary_narrow.sh
+input_csv_mtime: 2026-09-25T19:41:30Z
+result_mtime (approx. end): 2026-09-25T19:39:00Z
+rtlf_result_code: 11
+NOTE: reconstructed afterwards from file timestamps and driver scripts;
+      original console output was not captured for this run.
+# control: input CSV was re-copied (identical SHA-256) by the second sweep run after RTLF had already
+# finished, so input_csv_mtime is later than result_mtime. Its true start time is unknown.
